@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Corner Compass, an Othello game with a Minimax AI opponent.">
+  <title>Corner Compass | Othello</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">OTHELLO / STRATEGIC AI</p>
+        <h1>CORNER COMPASS</h1>
+        <p class="subtitle">Every move changes the board. Every corner matters.</p>
+      </div>
+      <button id="restart" class="button button-outline" type="button">↻ Restart</button>
+    </header>
+
+    <section class="game-layout" aria-label="Othello game">
+      <div class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="Othello board"></div>
+      </div>
+
+      <aside class="side-panel">
+        <p class="panel-label">MATCH</p>
+        <h2 id="mode-name">Human vs AI</h2>
+
+        <div class="mode-controls" aria-label="Game mode">
+          <button class="mode-button active" data-mode="human-ai" type="button">Human vs AI</button>
+          <button class="mode-button" data-mode="ai-ai" type="button">AI vs AI</button>
+          <button class="mode-button" data-mode="two-player" type="button">Two Players</button>
+        </div>
+
+        <div class="rule-line"></div>
+        <p class="panel-label">SCORE</p>
+        <div class="score-row"><span><i class="disc black"></i> Black</span><strong id="black-score">2</strong></div>
+        <div class="score-row"><span><i class="disc white"></i> White</span><strong id="white-score">2</strong></div>
+
+        <div class="rule-line"></div>
+        <p class="panel-label">TURN</p>
+        <div id="turn" class="turn-name">Black</div>
+
+        <div class="rule-line"></div>
+        <p class="panel-label">AI SEARCH</p>
+        <div class="detail-row"><span>Depth</span><strong>3</strong></div>
+        <div class="detail-row"><span>Nodes</span><strong id="nodes">0</strong></div>
+
+        <div class="rule-line"></div>
+        <p class="panel-label">STATUS</p>
+        <p id="status" class="status" aria-live="polite">Black moves first. Choose a legal square.</p>
+      </aside>
+    </section>
+
+    <footer class="footer-note">
+      <span><i class="dot-key"></i> Legal move</span>
+      <span><i class="last-key"></i> Last move</span>
+      <span>Black moves first</span>
+    </footer>
+
+    <details class="source-section">
+      <summary>View original Python source files</summary>
+      <p>The original Pygame implementation is included in this repository. These files are preserved separately from the browser version.</p>
+      <ul>
+        <li><a href="original-python/main.py">main.py</a> · Runs the Pygame game</li>
+        <li><a href="original-python/model.py">model.py</a> · Board rules and scoring</li>
+        <li><a href="original-python/agent.py">agent.py</a> · RandomBot and MinimaxBot</li>
+        <li><a href="original-python/view.py">view.py</a> · Pygame interface</li>
+        <li><a href="original-python/README.txt">README.txt</a> · Python setup instructions</li>
+      </ul>
+    </details>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
